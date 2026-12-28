@@ -174,12 +174,19 @@ const cast=[
  ['freya','Candy lance Santa',''],
  ['quincy','Twin blade heir',''],
  ['noelle','Noelle Valkyrie Mode','']];
-function pick(k){const [,n,v]=cast.find(c=>c[0]===k);const im=$('#pic');im.classList.remove('in');im.src=`art/${k}.webp`;void im.offsetWidth;im.classList.add('in');$('#pic').alt=n;$('#stage i:not(.drop)').style.display=k==='pet'?'none':'';$('#vid').hidden=!v;if(v)$('#vid').href=v;
- document.querySelectorAll('#cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+// the new picture is loaded and decoded first, then swapped in, so the old one never slides in again
+const ready={};let turn=0;
+const load=k=>ready[k]??=(()=>{const i=new Image;i.src=`art/${k}.webp`;return i.decode().then(()=>i,()=>{delete ready[k];return i})})();
+async function pick(k){const [,n,v]=cast.find(c=>c[0]===k),t=++turn;
+ document.querySelectorAll('#cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const im=await load(k);if(t!==turn)return;
+ im.id='pic';im.alt=n;im.className='';$('#pic').replaceWith(im);void im.offsetWidth;im.className='in';
+ $('#stage i:not(.drop)').style.display=k==='pet'?'none':'';$('#vid').hidden=!v;if(v)$('#vid').href=v}
 function sort(by){const l=by==='old'?[...cast].reverse():cast;
  $('#cast').innerHTML=l.map(([k,n])=>`<button type="button" data-k="${k}"><img decoding="async" src="art/thumb/${k}.webp" width="124" height="144" alt="">${n}</button>`).join('');
  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===by));$('#cast').scrollTo(0,0);pick(l[0][0])}
 $('#cast').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
+for(const e of['pointerover','focusin'])$('#cast').addEventListener(e,x=>{const b=x.target.closest('button');if(b)load(b.dataset.k)});
 $('#sort').onclick=e=>{const b=e.target.closest('button');if(b)sort(b.dataset.s)};sort('new');
 $('#rooms').innerHTML=[['bridge','Maple bridge'],['shrine','Mountain shrine'],['cave','Crystal cave'],['falls','Crimson Falls']]
  .map(([k,n])=>`<figure><img decoding="async" src="maps/${k}.webp" alt="${n} map" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
