@@ -173,7 +173,7 @@ const cast=[
  ['kurama','Naruto Kurama Mode',''],
  ['freya','Freya',''],
  ['quincy','Ichigo',''],
- ['noelle','Noelle Valkyrie Mode','']];
+ ['noelle','Noelle Valkyrie Mode','https://x.com/persvrnceaqw/status/2137554132903112874']];
 // the new picture is loaded and decoded first, then swapped in, so the old one never slides in again
 const ready={};let turn=0;
 const load=k=>ready[k]??=(()=>{const i=new Image;i.src=`art/${k}.webp`;return i.decode().then(()=>i,()=>{delete ready[k];return i})})();
