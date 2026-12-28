@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>persvrnce commissions</title>
+<meta name="description" content="2D characters, weapons, pets, maps and banners by persvrnce. Open for commissions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="art/icon.png">
+<link rel="preload" href="fonts/kaisei-tokumin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/sui-pose.webp" as="image" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" href="art/sui-pose-m.webp" as="image" media="(max-width:900px)" fetchpriority="high">
+<style>
+@font-face{font-family:"Kaisei Tokumin";font-weight:800;font-display:swap;src:url(fonts/kaisei-tokumin-800.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400 800;font-display:swap;src:url(fonts/nunito-sans.woff2) format("woff2")}
+/* persvrnce's own colours: robe navy, water teal, gold trim, paper tags */
+:root{color-scheme:dark;--night:#111a2b;--robe:#1c2740;--deep:#17505a;--sea:#2c7f86;--foam:#8fe6da;--gold:#d9b676;--paper:#ecdcbc;--ink:#141a28;--white:#f6fbfa;
+--glow:radial-gradient(circle at 50% 42%,#a4ebe2 0,#57aeb0 38%,#25636f 78%,#1b4a5a 100%);
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' stroke='%2372c9bd' stroke-width='2.4'%3E%3Ccircle cx='0' cy='0' r='31' fill='%2316323f'/%3E%3Ccircle cx='0' cy='0' r='22' fill='none'/%3E%3Ccircle cx='0' cy='0' r='13' fill='none'/%3E%3Ccircle cx='0' cy='0' r='4' fill='none'/%3E%3Ccircle cx='64' cy='0' r='31' fill='%2316323f'/%3E%3Ccircle cx='64' cy='0' r='22' fill='none'/%3E%3Ccircle cx='64' cy='0' r='13' fill='none'/%3E%3Ccircle cx='64' cy='0' r='4' fill='none'/%3E%3Ccircle cx='32' cy='16' r='31' fill='%2316323f'/%3E%3Ccircle cx='32' cy='16' r='22' fill='none'/%3E%3Ccircle cx='32' cy='16' r='13' fill='none'/%3E%3Ccircle cx='32' cy='16' r='4' fill='none'/%3E%3Ccircle cx='0' cy='32' r='31' fill='%2316323f'/%3E%3Ccircle cx='0' cy='32' r='22' fill='none'/%3E%3Ccircle cx='0' cy='32' r='13' fill='none'/%3E%3Ccircle cx='0' cy='32' r='4' fill='none'/%3E%3Ccircle cx='64' cy='32' r='31' fill='%2316323f'/%3E%3Ccircle cx='64' cy='32' r='22' fill='none'/%3E%3Ccircle cx='64' cy='32' r='13' fill='none'/%3E%3Ccircle cx='64' cy='32' r='4' fill='none'/%3E%3Ccircle cx='32' cy='48' r='31' fill='%2316323f'/%3E%3Ccircle cx='32' cy='48' r='22' fill='none'/%3E%3Ccircle cx='32' cy='48' r='13' fill='none'/%3E%3Ccircle cx='32' cy='48' r='4' fill='none'/%3E%3Ccircle cx='0' cy='64' r='31' fill='%2316323f'/%3E%3Ccircle cx='0' cy='64' r='22' fill='none'/%3E%3Ccircle cx='0' cy='64' r='13' fill='none'/%3E%3Ccircle cx='0' cy='64' r='4' fill='none'/%3E%3Ccircle cx='64' cy='64' r='31' fill='%2316323f'/%3E%3Ccircle cx='64' cy='64' r='22' fill='none'/%3E%3Ccircle cx='64' cy='64' r='13' fill='none'/%3E%3Ccircle cx='64' cy='64' r='4' fill='none'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--white);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}img[hidden]{display:none}section:focus{outline:none}
+h1,h2{font:800 clamp(32px,4.2vw,50px)/1.12 "Kaisei Tokumin","Palatino Linotype",serif;margin:0;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0;max-width:60ch}a{color:inherit}figure{margin:0}
+:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.band{padding:clamp(48px,6.5vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.head{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:2px solid var(--gold);border-radius:4px;background:var(--gold);color:var(--ink);font:800 17px "Nunito Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn svg{flex:none;margin-right:10px}#dc2 span{min-width:62px;text-align:left}
+.btn:hover{background:var(--paper);border-color:var(--paper)}
+.btn.line{background:#111a2b99;color:var(--white)}.btn.line:hover{background:var(--night)}
+/* first screen */
+#hero{--w:min(58vw,1080px);--x:max(-3vw,(100vw - 1560px)/3);position:relative;overflow:hidden;min-height:max(620px,min(100svh,84vw + 84px));display:grid;grid-template-rows:auto 1fr;background:radial-gradient(circle at calc(var(--x) + var(--w)*.52) 36%,#a4ebe2 0,#4fa3a8 24%,#235f6d 50%,#173a4c 74%,var(--night) 100%)}
+nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding:16px max(5vw,16px)}
+.me{display:flex;align-items:center;gap:12px;margin-right:auto;font:800 26px "Kaisei Tokumin",serif;text-decoration:none}
+.pfp{border-radius:50%;border:3px solid var(--gold);background:var(--sea)}
+.me .pfp{width:54px;height:54px}
+nav a:not(.me){min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}nav a:not(.me):hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:8px}
+#hero picture img{position:absolute;max-width:none;width:var(--w);left:var(--x);top:84px}
+.say{position:relative;z-index:1;align-self:center;width:min(43vw,700px);margin-left:calc(var(--x) + var(--w)*.9);padding:24px 0 max(110px,23vh);display:grid;gap:22px;justify-items:start}
+.say h1{font-size:clamp(36px,4.7vw,80px)}
+.say p{font-size:18px}
+.open{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.open::before{content:"";width:13px;height:13px;border-radius:50%;background:#7ff0a8;box-shadow:0 0 0 5px #7ff0a840}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.hem{position:absolute;z-index:1;left:0;right:0;bottom:0;height:69px;overflow:hidden;background:#16323f;border-top:5px solid var(--gold)}
+/* character viewer */
+#show{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:3px solid var(--gold);border-radius:8px;overflow:hidden;background:var(--robe)}
+#stage{position:relative;overflow:hidden;height:clamp(420px,70vh,660px);background:radial-gradient(circle at 50% 44%,#a4ebe2 0,#57aeb0 26%,#25636f 56%,#173a4c 82%,#13283b 100%)}
+#altar{position:absolute!important;z-index:0;left:50%!important;top:2.5%;bottom:auto!important;width:auto!important;height:137%!important;max-width:none;transform:translateX(-50%);object-fit:fill!important}
+#stage::after{content:"";position:absolute;left:-64px;right:0;bottom:0;z-index:3;height:7%;background:#16323f var(--wave) 50% 0/64px 32px;border-top:5px solid var(--gold)}
+#stage img{position:absolute;z-index:2;left:6%;bottom:9%;width:88%;height:82%;object-fit:contain;object-position:50% 100%}
+#stage i{position:absolute;z-index:1;left:50%;bottom:6.5%;width:min(300px,56%);height:38px;transform:translateX(-50%);border-radius:50%;background:#0b1420;opacity:.6}
+#vid{position:absolute;z-index:3;right:16px;top:16px}#vid[hidden]{display:none}
+.side{display:flex;flex-direction:column;height:clamp(420px,70vh,660px);background:var(--deep)}
+#sort{display:grid;grid-template-columns:1fr 1fr;flex:none;gap:6px;padding:10px;background:var(--night)}#sort button{min-height:44px;border:2px solid var(--gold);border-radius:4px;background:none;color:var(--white);font:800 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer}#sort button:hover{background:var(--deep)}#sort [aria-pressed=true],#sort [aria-pressed=true]:hover{background:var(--gold);color:var(--ink)}
+#cast{flex:1;min-height:0;overflow-y:scroll;background:var(--deep);scrollbar-color:var(--gold) var(--night)}
+#cast button{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:6px 16px;border:0;background:none;color:var(--white);font:700 16px/1.25 "Nunito Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+#cast button+button{border-top:1px solid #ffffff2e}
+#cast button img{width:62px;height:72px;object-fit:contain;flex:none}
+#cast button:hover{background:var(--sea)}#cast [aria-pressed=true],#cast [aria-pressed=true]:hover{background:var(--paper);color:var(--ink)}
+#cast :focus-visible{outline-offset:-4px}
+#weapons{background:linear-gradient(160deg,#1b4a5a,#4ea9ab 45%,#8edcd3 70%,#2c7f86)}
+#arms figure{padding:14px 0}#arms img{width:100%}#arms figcaption,#rooms figcaption{padding-top:10px;font-weight:800}
+#arms figcaption{display:inline-block;margin-top:8px;padding:6px 16px;background:var(--night);border-radius:4px}
+#rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+#rooms img{width:100%;border-radius:8px;border:3px solid var(--gold)}
+/* paper tags on a rope, as on his altar */
+#tags{background:var(--deep)}
+#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 26px;border-top:7px solid var(--gold);padding-top:44px}
+#menu div{position:relative;background:var(--paper);color:var(--ink);padding:12px 12px 22px;border-radius:6px;box-shadow:0 14px 0 -6px #0f3a43;transform-origin:50% -44px;animation:sway 6s ease-in-out infinite alternate}
+#menu div::before,#menu div::after{content:"";position:absolute;bottom:100%;width:3px;height:44px;background:var(--gold)}#menu div::before{left:22%}#menu div::after{right:22%}
+#menu div:nth-child(even){animation-duration:7.4s;animation-delay:-3s}#menu div:nth-child(3n){animation-delay:-1.7s}
+#menu img{background:var(--sea);width:100%;border-radius:3px;border:3px solid var(--gold)}
+#menu h3{font:800 24px/1.2 "Kaisei Tokumin",serif;margin:16px 8px 6px}#menu p{margin:0 8px;line-height:1.5}
+#order{background:var(--robe)}
+#order{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 70% 62% at 50% 24%,#4fa3a8 0,#235f6d 40%,var(--robe) 100%)}
+.card{display:grid;justify-items:center;gap:14px;text-align:center;margin-bottom:clamp(30px,4vw,48px)}.card h2{font-size:clamp(40px,5.4vw,68px)}.card p{font-size:19px;text-wrap:balance}
+.ring{position:relative;margin:18px 0 22px}.ring::before,.ring::after{content:"";position:absolute;inset:-16px;border:3px solid #d9b676b3;border-radius:50%;animation:halo 5s ease-in-out infinite}.ring::after{inset:-30px;border-width:2px;border-color:#d9b67666;animation-delay:-2.5s}
+.card .pfp{width:clamp(150px,17vw,210px);border-width:5px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:940px;margin:auto}
+.ways div{display:grid;justify-items:center;text-align:center;gap:4px;padding:clamp(24px,3vw,36px) clamp(18px,3vw,32px);background:var(--night);border:3px solid var(--gold);border-radius:8px;outline:1px solid #d9b67680;outline-offset:-12px;transition:transform .25s}.ways div:hover{transform:translateY(-6px)}
+.ways svg{width:76px;height:76px;padding:19px;border-radius:50%;background:var(--sea);color:var(--white);margin-bottom:10px}
+.ways h3{margin:0;color:var(--foam)}.ways b{font:800 clamp(24px,2.9vw,36px)/1.25 "Kaisei Tokumin",serif;overflow-wrap:anywhere;margin-bottom:16px}.ways .btn{width:min(100%,280px)}
+#order #said{max-width:none;text-align:center}
+#said{min-height:28px;margin-top:14px;font-weight:700}
+#up{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:var(--sea);color:var(--white);border:3px solid var(--foam);box-shadow:0 0 0 3px var(--night);transition:opacity .2s,visibility .2s}#up:hover{background:var(--deep)}#up.off{opacity:0;visibility:hidden}
+footer{display:grid;place-items:center;min-height:170px;padding:36px 86px;position:relative;isolation:isolate;overflow:hidden;background:#16323f;border-top:5px solid var(--gold)}
+footer span{padding:12px 26px;background:var(--night);border:3px solid var(--gold);border-radius:4px;font-weight:700;text-align:center}
+@media(max-width:1000px){#menu{grid-template-columns:repeat(2,minmax(0,1fr))}#show{grid-template-columns:minmax(0,1fr)}.side{height:auto}#cast{display:flex;flex:none;overflow:scroll hidden}#cast button{flex:none;width:150px;flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 10px}#cast button+button{border-top:0;border-left:1px solid #ffffff2e}
+}
+@media(max-width:900px){#hero{display:block;min-height:0;background:radial-gradient(circle at 50% 230px,#a4ebe2 0,#4fa3a8 190px,#235f6d 380px,#173a4c 560px,var(--night) 100%)}nav a:not(.me):not(:last-child){display:none}
+#hero picture img{position:static;width:min(132vw,900px);margin:-6px 0 0 calc(50% - min(66vw,450px))}#hero picture{display:block;height:min(112vw,500px);overflow:hidden}
+.say{width:auto;margin:0;padding:30px max(5vw,16px) 100px;gap:16px;background:var(--night);border-top:5px solid var(--gold)}#hero .hem{border-top-width:0;height:64px}
+}
+@media(max-width:620px){.ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#menu{gap:44px 12px}#menu div{padding:7px 7px 16px}#menu h3{font-size:18px;margin:12px 5px 4px}#menu p{font-size:15px;margin:0 5px}#menu img{border-width:2px}#stage{height:400px}#cast button{width:124px;font-size:15px}#rooms{grid-template-columns:minmax(0,1fr)}}
+.hem::before,footer::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -64px;background:var(--wave) 0 0/64px 32px}.hem{isolation:isolate}
+#stage .drop{background:#c9fff6;bottom:40px}.drop{position:absolute;bottom:60px;border-radius:50% 50% 50% 50%;background:#c9fff6;opacity:0}
+#rooms img{transition:transform .3s}#rooms img:hover{transform:translateY(-6px)}.btn{transition:background .2s,transform .2s}.btn:hover{transform:translateY(-2px)}
+.hem::before,footer::before,#stage::after{animation:drift 7s linear infinite}
+#hero picture img{animation:float 7s ease-in-out infinite}
+.say>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say>:nth-child(2){animation-delay:.12s}.say>:nth-child(3){animation-delay:.24s}.say>:nth-child(4){animation-delay:.36s}
+.drop{animation:drop 8s linear infinite}
+.open::before{animation:blink 2.2s ease-in-out infinite}
+#pic.in{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+.show{transition:opacity .9s ease-out,transform 1.1s cubic-bezier(.16,.8,.24,1)}.wait{opacity:0;transform:translateY(56px)}#rooms .wait:nth-child(odd),#arms .wait:nth-child(even){transform:translateX(-70px)}#rooms .wait:nth-child(even),#arms .wait:nth-child(odd){transform:translateX(70px)}
+@keyframes fade{from{opacity:0}}
+.rest *,.rest::before,.rest *::before,.rest *::after{animation-play-state:paused!important}
+@keyframes drift{to{transform:translateX(64px)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes drop{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.75}80%{opacity:.4}100%{opacity:0;transform:translate(24px,-70vh) scale(1)}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes halo{50%{transform:scale(1.05);opacity:.5}}
+@keyframes enter{from{opacity:0;transform:translateX(-46px)}}
+@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+</style></head><body>
+<main>
+<section id="hero">
+  <nav><a class="me" href="#hero"><img decoding="async" class="pfp" src="art/sui-face.webp" width="160" height="160" alt="">persvrnce</a><a href="#characters">Characters</a><a href="#weapons">Weapons</a><a href="#maps">Maps</a><a href="#order">Order</a></nav>
+  <picture><source media="(max-width:900px)" srcset="art/sui-pose-m.webp"><img decoding="async" src="art/sui-pose.webp" width="1500" height="2238" alt="persvrnce, a grinning swordsman with one hand over his face, water around his arm and a shrine altar behind him"></picture>
+  <div class="say"><span class="open">Open for commissions</span><h1>Game characters that are ready to move</h1>
+  <p>I make 2D characters, weapons, pets, maps and banners. Game characters can walk and fight, and they play in a Flash (SWF) player.</p>
+  <div class="go"><a class="btn" href="https://x.com/persvrnceaqw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@persvrnceaqw</a><button class="btn line" id="dc2" type="button" title="Copy my Discord username"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span aria-live="polite">hisuwi_</span></button></div></div>
+  <div class="hem"></div>
+</section>
+
+<section class="band" id="characters"><div class="in">
+  <div class="head"><h2>Characters</h2><p>Scroll the list and pick one. Several of these are fan art; the original characters belong to their creators.</p></div>
+  <div id="show"><div id="stage"><img decoding="async" loading="lazy" id="altar" src="art/altar.webp" alt=""><i></i><img decoding="async" id="pic" alt=""><a class="btn" id="vid" target="_blank" rel="noopener" hidden>Watch it move on X</a></div>
+  <div class="side"><div id="sort" role="group" aria-label="Sort by"><button type="button" data-s="new">Newest</button><button type="button" data-s="old">Oldest</button></div>
+  <div id="cast" role="group" aria-label="Choose a character" tabindex="-1"></div></div></div></div></section>
+
+<section class="band" id="weapons"><div class="in" id="arms">
+  <div class="head"><h2>Weapons with their own effects</h2><p>Smoke, glow or a dragon that circles the blade. Single or dual.</p></div>
+  <figure><img decoding="async" src="art/dkat-loop.webp" width="1000" height="252" loading="lazy" alt="Black katana with a gold dragon circling the blade"><figcaption>Dragon katana</figcaption></figure>
+  <figure><img decoding="async" src="art/xkat-loop.webp" width="1000" height="210" loading="lazy" alt="Red and black runed sword with drifting smoke"><figcaption>Crimson Yulefang</figcaption></figure>
+</div></section>
+
+<section class="band" id="maps"><div class="in">
+  <div class="head"><h2>Maps to walk around in</h2><p>Full rooms with a floor for players. All four connect into one area.</p></div>
+  <div id="rooms"></div></div></section>
+
+<section class="band" id="tags"><div class="in">
+  <div class="head"><h2>What you can order</h2><p>We'll agree on the price before I start. It depends on how much detail and movement you want.</p></div>
+  <div id="menu"></div></div></section>
+
+<section class="band" id="order"><div class="in">
+  <div class="card"><span class="ring"><img decoding="async" class="pfp" src="art/sui-pfp.webp" width="480" height="480" loading="lazy" alt="persvrnce's profile picture"></span><span class="open">Open for commissions</span><h2>Just DM me</h2><p>Send your idea and any reference pictures, then let's talk about the price.</p></div>
+  <div class="ways">
+    <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><h3>Discord</h3><b id="dc">hisuwi_</b><button class="btn" id="copy" type="button">Copy username</button></div>
+    <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><h3>Twitter / X</h3><b>@persvrnceaqw</b><a class="btn" href="https://x.com/persvrnceaqw" target="_blank" rel="noopener">Open my profile</a></div>
+  </div><p id="said" role="status"></p>
+</div></section>
+</main>
+<footer><span>persvrnce, 2D game art commissions</span></footer>
+<a id="up" href="#hero" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></a>
+<script>
+{
+const $=s=>document.querySelector(s);
+// Newest first: add a new character at the TOP of this list.
+// To add a video: put the link of your X post in the last '' of that character. A "Watch it move on X" button then shows.
+const cast=[
+ ['pet','Dragon pet',''],
+ ['tung','Tung Tung Tung Sahur',''],
+ ['sesho-big','Sesshomaru',''],
+ ['tougen','Shiki Ichinose',''],
+ ['purple','Trunks',''],
+ ['lesley','Winged rifle hunter',''],
+ ['miya','Reindeer archer',''],
+ ['sasuke','Sasuke with Susanoo',''],
+ ['kurama','Naruto Kurama Mode',''],
+ ['freya','Candy lance Santa',''],
+ ['quincy','Twin blade heir',''],
+ ['noelle','Noelle Valkyrie Mode','']];
+function pick(k){const [,n,v]=cast.find(c=>c[0]===k);const im=$('#pic');im.classList.remove('in');im.src=`art/${k}.webp`;void im.offsetWidth;im.classList.add('in');$('#pic').alt=n;$('#stage i:not(.drop)').style.display=k==='pet'?'none':'';$('#vid').hidden=!v;if(v)$('#vid').href=v;
+ document.querySelectorAll('#cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+function sort(by){const l=by==='old'?[...cast].reverse():cast;
+ $('#cast').innerHTML=l.map(([k,n])=>`<button type="button" data-k="${k}"><img decoding="async" src="art/thumb/${k}.webp" width="124" height="144" alt="">${n}</button>`).join('');
+ document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===by));$('#cast').scrollTo(0,0);pick(l[0][0])}
+$('#cast').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
+$('#sort').onclick=e=>{const b=e.target.closest('button');if(b)sort(b.dataset.s)};sort('new');
+$('#rooms').innerHTML=[['bridge','Maple bridge'],['shrine','Mountain shrine'],['cave','Crystal cave'],['falls','Crimson Falls']]
+ .map(([k,n])=>`<figure><img decoding="async" src="maps/${k}.webp" alt="${n} map" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+const menu=[['character','Full character','Outfit, hair and weapon, moving as one figure.'],['outfit','Outfit, cape or wings','Clothes and effects made to fit an existing game body.'],['weapon','Weapon','Sword, bow, rifle, lance or staff, with or without effects.'],['pet','Pet or mascot','A small companion with its own idle and flying motion.'],['banner','Banner or poster','Your character in a full picture, for a profile header, stream or print.'],['map','Map','A full room with background, props and walking floor.']];
+$('#menu').innerHTML=menu.map(([k,a,b])=>`<div><img decoding="async" src="art/order/${k}.webp" width="760" height="480" loading="lazy" alt="${a} example"><h3>${a}</h3><p>${b}</p></div>`).join('');
+const seen=new IntersectionObserver(e=>$('#up').classList.toggle('off',e.at(-1).isIntersecting),{rootMargin:'-45% 0px 0px 0px'});seen.observe($('#hero'));
+// motion: water drops in the first screen, sections that rise in as you scroll to them
+{
+ const wet=(n,s)=>Array.from({length:n},(_,i)=>{const z=4+i*7%9;return `<i class="drop" style="left:${(i*37+4)%97}%;width:${z}px;height:${z}px;animation-delay:-${(i*1.7)%8}s;animation-duration:${7+i%5}s"></i>`}).join('');
+ $('#hero picture').insertAdjacentHTML('beforebegin',wet(16));$('#altar').insertAdjacentHTML('afterend',wet(12));
+ const come=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');come.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.head,#show,#arms figure,#rooms figure,#menu,.card,.ways').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('wait','show');come.observe(e)}});
+}
+// smooth scrolling: mouse wheel and menu links glide; touch, trackpad, keys and the scrollbar stay native
+let pos=0,goal=0,run=0,last=0,ease=90;
+const end=()=>document.documentElement.scrollHeight-innerHeight;
+function glide(t){if(!run)return;if(Math.abs(scrollY-pos)>3){run=0;return}
+ pos+=(goal-pos)*(1-Math.exp(-Math.max(0,Math.min(50,t-last))/ease));last=Math.max(last,t);if(Math.abs(goal-pos)<.6){pos=goal;run=0}
+ scrollTo(0,pos);if(run)requestAnimationFrame(glide)}
+function go(y,e){goal=Math.max(0,Math.min(end(),y));ease=e;if(!run){pos=scrollY;run=1;last=performance.now();requestAnimationFrame(glide)}}
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const c=e.target.closest('#cast');if(c&&c.scrollHeight>c.clientHeight+1&&(e.deltaY<0?c.scrollTop>0:c.scrollTop+c.clientHeight<c.scrollHeight-1)){run=0;return}
+ if(!e.deltaMode&&Math.abs(e.deltaY)<40){run=0;return}
+ e.preventDefault();go((run?goal:scrollY)+e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1),90)},{passive:false});
+for(const k of['keydown','touchstart','pointerdown'])addEventListener(k,()=>run=0,{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));e.preventDefault();history.pushState(null,'',a.getAttribute('href'));
+ const y=t.id==='hero'?0:t.getBoundingClientRect().top+scrollY;go(y,190);t.tabIndex=-1;t.focus({preventScroll:true})}));
+// sections that are off screen stop animating, to save battery
+const rest=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)),{rootMargin:'120px'});
+document.querySelectorAll('section,footer').forEach(e=>rest.observe(e));
+$('#dc2').onclick=async()=>{const t=$('#dc2 span');try{await navigator.clipboard.writeText('hisuwi_');t.textContent='Copied!';setTimeout(()=>t.textContent='hisuwi_',1800)}catch{getSelection().selectAllChildren(t)}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('hisuwi_');$('#said').textContent='Copied. Add me on Discord and send your idea.'}catch{getSelection().selectAllChildren($('#dc'));$('#said').textContent='The username is selected. Press Ctrl+C to copy it.'}};
+}
+</script>
+</body></html>
