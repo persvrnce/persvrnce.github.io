@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisui, Roblox developer</title>
+<meta name="description" content="Roblox developer in the Philippines. Game systems, models, UI, Luau scripting and bug fixing.">
+<meta name="theme-color" content="#d3edff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hisui, Roblox developer">
+<meta property="og:description" content="Game systems, models, UI, Luau scripting and bug fixing.">
+<meta property="og:image" content="https://persvrnce.github.io/roblox/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#games">Skip to the games</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a class="mark" href="#top"><img src="logo.svg" width="60" height="70" alt="Hisui, back to top"></a>
+    <ul>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#screens">Interfaces</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="pitch">
+    <div class="who">
+      <a class="face" href="https://www.roblox.com/users/2996221060/profile" target="_blank" rel="noopener"><img src="media/face.webp" width="420" height="420" alt="Hisui on Roblox"></a>
+      <div>
+        <p>I'm Hisui, a solo developer in the Philippines. I make game systems, models and UI, write the scripts, and fix bugs.</p>
+        <p class="cta"><a class="btn" href="#games">See the games</a> <a class="btn pale" href="#contact">Work with me</a></p>
+      </div>
+    </div>
+    <h1><span>I make</span> <span>Roblox</span> <span>games.</span></h1>
+  </div>
+  <canvas class="scene" id="walk" role="img" aria-label="Monsters from Steal a Monster walking through the game's eight biomes"></canvas>
+</header>
+
+<main>
+<section class="work" id="work">
+  <div class="wrap">
+    <h2 class="rise">What I do</h2>
+    <ul>
+      <li class="rise"><h3>Game systems</h3><p>Rounds, tasks, inventories, shops and monster AI, with the server in charge.</p></li>
+      <li class="rise"><h3>Models</h3><p>Monsters, props and whole maps, built and animated in Blender.</p></li>
+      <li class="rise"><h3>UI</h3><p>HUDs, menus and shops, each with its own phone layout.</p></li>
+      <li class="rise"><h3>Scripting</h3><p>Strict Luau in small modules, kept in Git so changes are easy to follow.</p></li>
+      <li class="rise"><h3>Bug fixing</h3><p>Send the error or a clip of what breaks. I'll track down the cause and fix it.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <div class="wrap">
+    <h2 class="rise">Games</h2>
+    <div class="posters">
+      <a class="poster rise" href="#steal"><img src="media/area-forest.webp" width="1000" height="560" alt=""><img class="pop" src="thumbs/cinderdrake.webp" width="240" height="240" alt=""><b>Steal a Monster</b><span>In development</span></a>
+      <a class="poster rise" href="#baryo"><img src="media/baryo-manananggal.webp" width="1280" height="544" alt=""><b>BARYO</b><span>In development</span></a>
+      <a class="poster rise" href="#chop"><img src="media/chopit.webp" width="767" height="432" alt=""><b>Chop It!</b><span>Discontinued</span></a>
+    </div>
+  </div>
+
+  <article class="game steal" id="steal" aria-label="Steal a Monster">
+    <div class="belts" aria-label="All 80 monsters"><div class="belt"></div><div class="belt"></div></div>
+    <div class="wrap pair">
+      <figure class="rise wide"><img src="media/world.webp" width="1700" height="900" loading="lazy" alt="The whole map from above: a green hub, then forest, dark forest, desert, crystal caves, tundra, volcano, skylands and void in one long line"><figcaption><b>One hub, eight biomes</b> 217 different objects, placed about 2,470 times. Reusing them keeps the whole map near 440,000 triangles.</figcaption></figure>
+      <figure class="rise"><img src="media/merchants.webp" width="1200" height="640" loading="lazy" alt="A purple imp behind a striped market stall and a green lizard holding an egg beside a round tent"><figcaption><b>Two merchants</b> The imp opens the shop. The lizard sells a new monster every five minutes.</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="game baryo" id="baryo">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="head rise">
+        <h3>BARYO</h3>
+        <p>Co-op horror in a Filipino village. One round is a whole night, 9 PM to 5 AM on the game's clock, and takes eight minutes to play. Finish five tasks, stay out of sight, and last until the sun comes up and burns whatever is hunting you.</p>
+      </div>
+      <div class="screen rise">
+        <img id="baryo-pic" src="media/baryo-village.webp" width="1280" height="544" loading="lazy" alt="A village of bamboo houses at night, seen from above">
+        <button class="btn" id="watch" type="button">Watch the trailer, 1:31</button>
+      </div>
+      <div class="hunters">
+        <figure class="rise"><div><img src="media/baryo-manananggal.webp" width="1280" height="544" loading="lazy" alt="A pale winged woman, cut off at the waist, flying between houses"></div><figcaption><b>Manananggal</b> She flies, but she won't enter a house.</figcaption></figure>
+        <figure class="rise"><div><img src="media/baryo-whitelady.webp" width="1280" height="544" loading="lazy" alt="A woman in white with long black hair standing by gravestones"></div><figcaption><b>White Lady</b> She will. Hide, or carry garlic.</figcaption></figure>
+        <figure class="rise"><div><img src="media/baryo-kapre.webp" width="1280" height="544" loading="lazy" alt="A huge bearded giant with red eyes under a balete tree"></div><figcaption><b>Kapre</b> He guards the balete woods. Leave quickly, or light three candles at his tree.</figcaption></figure>
+      </div>
+      <p class="dawn rise"><span id="clock" aria-hidden="true">5:00 AM</span> The village is 575 placed pieces: bamboo houses you can enter, a chapel, a sari-sari store, rice paddies and a graveyard.</p>
+    </div>
+  </article>
+
+  <article class="game chop" id="chop">
+    <div class="wrap">
+      <a class="rise" href="https://www.roblox.com/games/119118012024608" target="_blank" rel="noopener"><img src="media/chopit.webp" width="767" height="432" loading="lazy" alt="Chop It! key art: a character in an orange cone hat swinging an axe, with a lumber stall, an autumn forest and a purple charm forest behind"></a>
+      <div class="rise">
+        <h3>Chop It!</h3>
+        <p>Chop trees, sell the logs, buy better axes and open new zones. It reached a public alpha for up to 10 players a server.</p>
+        <p><b>Discontinued.</b> I was still learning, and I had no budget to advertise it, so I stopped there.</p>
+        <p><a class="btn pale" href="https://www.roblox.com/games/119118012024608" target="_blank" rel="noopener">See its Roblox page</a></p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="screens" id="screens">
+  <div class="wrap">
+    <h2 class="rise">Interfaces that fit a phone</h2>
+    <p class="lead rise">Built in code with React for Luau. Each screen gets its own phone layout, with bigger buttons and less on it.</p>
+    <article>
+      <div class="devices rise">
+        <img class="pc" src="media/hud-pc.webp" width="1280" height="720" loading="lazy" alt="BARYO on PC: a torn-paper task list, a moon clock, the player's own Roblox headshot in a taped photo, and a bamboo item bar">
+        <img class="phone" src="media/hud-phone.webp" width="844" height="390" loading="lazy" alt="BARYO on a phone: the task list folds to one tag and round bamboo buttons sit under the right thumb">
+      </div>
+      <div class="rise"><h3>BARYO's night HUD</h3><p>Paper and bamboo, so it belongs to the village. Each survivor is a taped photo of their real Roblox avatar, and it gets crossed out when they die.</p></div>
+    </article>
+    <article class="flip">
+      <div class="devices rise">
+        <img class="pc" src="media/shop-pc.webp" width="1280" height="720" loading="lazy" alt="The egg shop on PC: six egg cards with prices, and a panel with drop chances and a buy button">
+        <img class="phone" src="media/shop-phone.webp" width="844" height="390" loading="lazy" alt="The egg shop on a phone, with three larger cards and one buy button">
+      </div>
+      <div class="rise"><h3>Egg shop concept</h3><p>Drop chances are on screen before you pay. An egg you can't afford tells you how much you still need.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="code" id="code">
+  <div class="wrap">
+    <div class="say rise">
+      <h2>The server checks everything</h2>
+      <p>This runs every time a BARYO player opens a door, lights a candle or picks something up. An exploiter can fire the prompt, but it won't get them through a door across the map.</p>
+      <ol>
+        <li>Is the player alive?</li>
+        <li>Are they close enough, by the server's own measure?</li>
+        <li>Are they firing too fast?</li>
+        <li>Does this object have a rule of its own, like needing garlic in your bag?</li>
+      </ol>
+      <p>BARYO runs on 13 services like this one, written in strict Luau and kept in Git with Rojo.</p>
+    </div>
+    <figure class="rise"><figcaption>Interaction.luau, from BARYO</figcaption><pre tabindex="0"><code>pp.Triggered:Connect(<i class="k">function</i>(p: Player)
+    <i class="k">if</i> p:GetAttribute(<i class="s">&quot;Alive&quot;</i>) ~= <i class="k">true</i> <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
+    <i class="k">local</i> root = S.Players:Root(p)
+    <i class="k">if</i> <i class="k">not</i> root <i class="k">or</i> (root.Position - part.Position).Magnitude &gt; pp.MaxActivationDistance + <i class="n">4</i> <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
+    <i class="k">local</i> now = os.clock()
+    <i class="k">if</i> lastUse[p] <i class="k">and</i> now - lastUse[p] &lt; <i class="n">0.3</i> <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
+    lastUse[p] = now
+    <i class="k">if</i> opts.require <i class="k">then</i>
+        <i class="k">local</i> ok, msg = opts.require(p)
+        <i class="k">if</i> <i class="k">not</i> ok <i class="k">then</i>
+            <i class="k">if</i> msg <i class="k">then</i> self:Notify(p, msg) <i class="k">end</i>
+            <i class="k">return</i>
+        <i class="k">end</i>
+    <i class="k">end</i>
+    onTrigger(p, pp)
+<i class="k">end</i>)</code></pre></figure>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="rise">
+      <h2>Need something built on Roblox?</h2>
+      <p>I can make one piece, like a system, a model or a shop screen, fix what's broken, or build the systems behind a whole game. Send me what you have, even if it's one paragraph.</p>
+      <ul class="reach">
+        <li><a class="btn" href="mailto:hisuwi.dev@gmail.com?subject=Roblox%20project">hisuwi.dev@gmail.com</a> <button type="button" data-copy="hisuwi.dev@gmail.com">Copy email</button></li>
+        <li><span>Discord: hisuwi_</span> <button type="button" data-copy="hisuwi_">Copy username</button></li>
+      </ul>
+      <p class="links"><a href="https://www.roblox.com/users/2996221060/profile" target="_blank" rel="noopener">Hisuwi (@Zelgorothh) on Roblox</a> <a href="https://www.roblox.com/communities/264769927" target="_blank" rel="noopener">My group, Persvrnce Games</a></p>
+    </div>
+    <img class="me" src="media/avatar.webp" width="239" height="404" loading="lazy" alt="Hisui's Roblox avatar: all white with a smile and an orange traffic cone for a hat">
+  </div>
+  <div class="fine"><div class="wrap"><span>Hisui, Philippines (GMT+8). Not affiliated with Roblox Corporation.</span></div></div>
+</footer>
+</body>
+</html>
