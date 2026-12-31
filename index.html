@@ -175,6 +175,10 @@ const $=s=>document.querySelector(s);
 // Newest first: add a new character at the TOP of this list.
 // To add a video: put the link of your X post in the last '' of that character. A "Watch it move on X" button then shows.
 const cast=[
+ ['vesperoth','Vesperoth the Moth Lord','https://x.com/persvrnceaqw/status/2138472286051266734'],
+ ['morvane','Morvane the Unwept','https://x.com/persvrnceaqw/status/2138472102974079186'],
+ ['bloodmoon','Bloodmoon hair','https://x.com/persvrnceaqw/status/2138200183376871636'],
+ ['nightflare','Nightflare hair','https://x.com/persvrnceaqw/status/2138200183376871636'],
  ['pet','Dragon pet',''],
  ['tung','Tung Tung Tung Sahur',''],
  ['sesho-big','Sesshomaru',''],
@@ -194,7 +198,7 @@ async function pick(k){const [,n,v]=cast.find(c=>c[0]===k),t=++turn;
  document.querySelectorAll('#cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  const im=await load(k);if(t!==turn)return;
  im.id='pic';im.alt=n;im.className='';$('#pic').replaceWith(im);void im.offsetWidth;im.className='in';
- $('#stage i:not(.drop)').style.display=k==='pet'?'none':'';$('#vid').hidden=!v;if(v)$('#vid').href=v}
+ $('#stage i:not(.drop)').style.display=['pet','nightflare','bloodmoon'].includes(k)?'none':'';$('#vid').hidden=!v;if(v)$('#vid').href=v}
 function sort(by){const l=by==='old'?[...cast].reverse():cast;
  $('#cast').innerHTML=l.map(([k,n])=>`<button type="button" data-k="${k}"><img decoding="async" src="art/thumb/${k}.webp" width="124" height="144" alt="">${n}</button>`).join('');
  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===by));$('#cast').scrollTo(0,0);pick(l[0][0])}
